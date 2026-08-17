@@ -24,6 +24,22 @@ async function selectWord(page: Page, word: string): Promise<void> {
   }, word);
 }
 
+/**
+ * Counts focusable toolbar buttons in the tab order.
+ *
+ * Read through `expect.poll` by callers, never once: the toolbar rebuilds its
+ * tab order as controls appear and disappear, so a single snapshot can catch it
+ * mid-update and fail for no real reason.
+ */
+async function countTabStops(page: Page): Promise<number> {
+  return page
+    .locator(`${TOOLBAR} [role="toolbar"] button`)
+    .evaluateAll(
+      (nodes) =>
+        nodes.filter((n) => !(n as HTMLElement).hidden && (n as HTMLElement).tabIndex === 0).length,
+    );
+}
+
 test('the toolbar appears on the real review composer', async ({ page }) => {
   await expect(page.locator(TOOLBAR)).toHaveCount(1);
   await expect(page.locator(`${TOOLBAR} [role="toolbar"]`)).toBeVisible();
@@ -212,12 +228,7 @@ test.describe('accessibility', () => {
     // The roving-tabindex pattern applies within the toolbar widget itself.
     // Controls inside the collapsed link panel are hidden and so contribute no
     // tab stops regardless of their tabIndex property.
-    const tabbable = await page
-      .locator(`${TOOLBAR} [role="toolbar"] button`)
-      .evaluateAll((nodes) =>
-        nodes.filter((n) => !(n as HTMLElement).hidden && (n as HTMLElement).tabIndex === 0).length,
-      );
-    expect(tabbable).toBe(1);
+    await expect.poll(() => countTabStops(page)).toBe(1);
   });
 
   test('arrow keys move between toolbar buttons', async ({ page }) => {
@@ -239,12 +250,7 @@ test.describe('accessibility', () => {
     await page.locator(REVIEW_FIELD).fill('this is **important**');
     await expect(page.locator(`${TOOLBAR} button.issues`)).toBeVisible();
 
-    const tabbable = await page
-      .locator(`${TOOLBAR} [role="toolbar"] button`)
-      .evaluateAll((nodes) =>
-        nodes.filter((n) => !(n as HTMLElement).hidden && (n as HTMLElement).tabIndex === 0).length,
-      );
-    expect(tabbable).toBe(1);
+    await expect.poll(() => countTabStops(page)).toBe(1);
   });
 
   test('every button has an accessible name', async ({ page }) => {
