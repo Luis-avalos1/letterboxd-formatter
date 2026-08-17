@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+
+# Build output
+.output
+.wxt
+stats.html
+stats-*.json
+
+# Test output
+coverage
+test-results
+playwright-report
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local dev overrides
+web-ext.config.ts
+.env
+.env.local
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
