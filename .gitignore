@@ -28,3 +28,7 @@ web-ext.config.ts
 .idea
 .DS_Store
 *.sw?
+
+# Playwright
+test-results
+playwright-report
