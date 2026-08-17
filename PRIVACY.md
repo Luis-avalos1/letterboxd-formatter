@@ -19,13 +19,8 @@ can be turned off entirely in the extension's settings.
 
 ## Network requests
 
-The extension makes **no network requests** in its default configuration.
-
-One optional feature, **film search when linking**, is off by default. If you
-turn it on, searching for a film sends your search term to `letterboxd.com` —
-the same request the site's own search box makes, using the session you are
-already signed in with. Nothing is sent anywhere else, and nothing is sent unless
-you actively use that feature.
+The extension makes **no network requests**. Not to us, not to Letterboxd, not to
+anyone. Everything it does happens locally in your browser.
 
 ## Permissions
 

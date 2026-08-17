@@ -54,14 +54,13 @@ Safari is not supported and is not planned.
 
 ## Privacy
 
-The extension makes **no network requests**. It has no analytics, no telemetry
-and no remote code. Its permissions are `storage` and a single host permission
-for `letterboxd.com`.
+The extension makes **no network requests at all**. It has no analytics, no
+telemetry and no remote code. Its permissions are `storage` and a single host
+permission for `letterboxd.com`.
 
 Settings sync through your browser account; drafts are stored locally only and
-never synced, because unfinished writing is nobody else's business. The one
-optional exception is film search, which is off by default and, when enabled,
-queries letterboxd.com using the session you already have. See [PRIVACY.md](PRIVACY.md).
+never synced, because unfinished writing is nobody else's business. See
+[PRIVACY.md](PRIVACY.md).
 
 ## How it is built to survive Letterboxd
 
@@ -116,6 +115,13 @@ than as a failure.
 Fixtures are captures, never hand-written. A hand-written fixture only proves the
 selectors match our idea of the page — which is exactly the assumption that
 breaks.
+
+## Not yet shipped
+
+**Film search when linking** — pick a film from Letterboxd's own autocomplete and
+insert a link to it. It is designed but not built: the endpoint it needs can only
+be exercised from a signed-in session, and shipping unverified network code in an
+extension that otherwise makes no requests is not a trade worth making.
 
 ## Contributing
 

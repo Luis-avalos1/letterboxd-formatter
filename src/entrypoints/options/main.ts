@@ -88,14 +88,6 @@ const FEATURES: readonly FeatureToggle[] = [
     get: (s) => s.counters.enabled,
     set: (s, v) => ({ ...s, counters: { enabled: v } }),
   },
-  {
-    key: 'filmSearch',
-    label: 'Film search when linking',
-    description:
-      'Search Letterboxd for a film and insert a link to it. This is the only feature that makes a network request, and it goes to letterboxd.com using your existing session.',
-    get: (s) => s.filmSearch.enabled,
-    set: (s, v) => ({ ...s, filmSearch: { enabled: v } }),
-  },
 ];
 
 async function commit(next: Settings): Promise<void> {

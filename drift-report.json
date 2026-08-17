@@ -1,0 +1,430 @@
+{
+  "config": {
+    "argv": [
+      "/home/luisavalos/.nvm/versions/node/v22.23.2/bin/node",
+      "/home/luisavalos/repos/letterboxd-formatter/node_modules/.pnpm/@playwright+test@1.62.1/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.watch.config.ts"
+    ],
+    "configFile": "/home/luisavalos/repos/letterboxd-formatter/playwright.watch.config.ts",
+    "rootDir": "/home/luisavalos/repos/letterboxd-formatter/tests/watch",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/luisavalos/repos/letterboxd-formatter/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/luisavalos/repos/letterboxd-formatter/tests/watch",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "drift-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "drift.spec.ts",
+      "file": "drift.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "live Letterboxd still matches the surface registry",
+          "file": "drift.spec.ts",
+          "line": 34,
+          "column": 6,
+          "specs": [
+            {
+              "title": "review composer is reachable on /film/parasite-2019/",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1227,
+                      "error": {
+                        "message": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9",
+                        "location": {
+                          "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                          "column": 9,
+                          "line": 62
+                        },
+                        "snippet": "  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                            "column": 9,
+                            "line": 62
+                          },
+                          "message": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-08-17T01:52:38.354Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/luisavalos/repos/letterboxd-formatter/test-results/drift-live-Letterboxd-stil-6c8cc-able-on-film-parasite-2019-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                        "column": 9,
+                        "line": 62
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1563,
+                      "error": {
+                        "message": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9",
+                        "location": {
+                          "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                          "column": 9,
+                          "line": 62
+                        },
+                        "snippet": "  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                            "column": 9,
+                            "line": 62
+                          },
+                          "message": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-08-17T01:52:40.180Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/luisavalos/repos/letterboxd-formatter/test-results/drift-live-Letterboxd-stil-6c8cc-able-on-film-parasite-2019--retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                        "column": 9,
+                        "line": 62
+                      }
+                    },
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1549,
+                      "error": {
+                        "message": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9",
+                        "location": {
+                          "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                          "column": 9,
+                          "line": 62
+                        },
+                        "snippet": "  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                            "column": 9,
+                            "line": 62
+                          },
+                          "message": "Error: No selector for the review composer resolved on https://letterboxd.com/film/parasite-2019/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 2,
+                      "startTime": "2026-08-17T01:52:42.381Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/luisavalos/repos/letterboxd-formatter/test-results/drift-live-Letterboxd-stil-6c8cc-able-on-film-parasite-2019--retry2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                        "column": 9,
+                        "line": 62
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d58c1038099d3f6cbf42-9f74806e85d9797b907c",
+              "file": "drift.spec.ts",
+              "line": 36,
+              "column": 5
+            },
+            {
+              "title": "review composer is reachable on /films/popular/",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1128,
+                      "error": {
+                        "message": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9",
+                        "location": {
+                          "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                          "column": 9,
+                          "line": 62
+                        },
+                        "snippet": "  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                            "column": 9,
+                            "line": 62
+                          },
+                          "message": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-08-17T01:52:44.545Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/luisavalos/repos/letterboxd-formatter/test-results/drift-live-Letterboxd-stil-856de-reachable-on-films-popular-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                        "column": 9,
+                        "line": 62
+                      }
+                    },
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1149,
+                      "error": {
+                        "message": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9",
+                        "location": {
+                          "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                          "column": 9,
+                          "line": 62
+                        },
+                        "snippet": "  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                            "column": 9,
+                            "line": 62
+                          },
+                          "message": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-08-17T01:52:46.300Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/luisavalos/repos/letterboxd-formatter/test-results/drift-live-Letterboxd-stil-856de-reachable-on-films-popular--retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                        "column": 9,
+                        "line": 62
+                      }
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1099,
+                      "error": {
+                        "message": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9",
+                        "location": {
+                          "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                          "column": 9,
+                          "line": 62
+                        },
+                        "snippet": "  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                            "column": 9,
+                            "line": 62
+                          },
+                          "message": "Error: No selector for the review composer resolved on https://letterboxd.com/films/popular/.\nLetterboxd has changed its markup. Update src/surfaces/registry.ts and\nre-capture tests/fixtures/letterboxd/review-modal.html.\nTried:\n  textarea[name=\"reviewBody-v3\"] → 0\n  #composer-field → 0\n  .lb-composer textarea → 0\n  form.lb-log-form textarea → 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  60 |           `re-capture tests/fixtures/letterboxd/review-modal.html.\\n` +\n  61 |           `Tried:\\n${results.map((r) => `  ${r.selector} → ${r.count}`).join('\\n')}`,\n> 62 |       ).toBeGreaterThan(0);\n     |         ^\n  63 |\n  64 |       // The top-ranked selector is the one we rely on. If a lower-ranked\n  65 |       // fallback is carrying the load, that is a warning worth surfacing even\n    at /home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts:62:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 2,
+                      "startTime": "2026-08-17T01:52:48.094Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/luisavalos/repos/letterboxd-formatter/test-results/drift-live-Letterboxd-stil-856de-reachable-on-films-popular--retry2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/luisavalos/repos/letterboxd-formatter/tests/watch/drift.spec.ts",
+                        "column": 9,
+                        "line": 62
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d58c1038099d3f6cbf42-d28846d895216b0794ee",
+              "file": "drift.spec.ts",
+              "line": 36,
+              "column": 5
+            },
+            {
+              "title": "the composer is still a plain textarea, not a rich-text editor",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1316,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-08-17T01:52:49.832Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d58c1038099d3f6cbf42-a1e2a93fa5c4c7f8060b",
+              "file": "drift.spec.ts",
+              "line": 77,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-08-17T01:52:37.914Z",
+    "duration": 13545.689,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

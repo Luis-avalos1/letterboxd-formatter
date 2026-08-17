@@ -41,8 +41,6 @@ export interface Settings {
     readonly ttlDays: number;
   };
   readonly counters: { readonly enabled: boolean };
-  /** Opt-in: the only feature that makes a network request. */
-  readonly filmSearch: { readonly enabled: boolean };
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -59,7 +57,6 @@ export const DEFAULT_SETTINGS: Settings = {
   paste: { convert: true },
   drafts: { enabled: true, ttlDays: 14 },
   counters: { enabled: true },
-  filmSearch: { enabled: false },
 };
 
 const STORAGE_KEY = 'settings';
@@ -99,9 +96,6 @@ export function mergeSettings(stored: unknown): Settings {
       ttlDays: clampInt(sub(raw.drafts)?.ttlDays, 1, 365, DEFAULT_SETTINGS.drafts.ttlDays),
     },
     counters: { enabled: bool(sub(raw.counters)?.enabled, DEFAULT_SETTINGS.counters.enabled) },
-    filmSearch: {
-      enabled: bool(sub(raw.filmSearch)?.enabled, DEFAULT_SETTINGS.filmSearch.enabled),
-    },
   };
 }
 
