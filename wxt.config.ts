@@ -13,7 +13,7 @@ export default defineConfig({
     short_name: 'Boxd Format',
     description:
       'Formatting toolbar, live preview and draft recovery for Letterboxd reviews, lists, comments and bios.',
-    homepage_url: 'https://github.com/luisavalos/boxd-format',
+    homepage_url: 'https://github.com/Luis-avalos1/letterboxd-formatter',
 
     // Deliberately minimal. Anything more invites a store review question we
     // would have no good answer to.
@@ -26,7 +26,7 @@ export default defineConfig({
       ? {
           browser_specific_settings: {
             gecko: {
-              id: 'boxd-format@luisavalos.dev',
+              id: 'boxd-format@luis-avalos1.github.io',
               // 140 rather than the older 128 ESR: AMO requires
               // `data_collection_permissions` on new extensions, and that key
               // only exists from Firefox 140. 140 is itself an ESR, so this
