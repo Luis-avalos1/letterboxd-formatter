@@ -32,3 +32,4 @@ web-ext.config.ts
 # Playwright
 test-results
 playwright-report
+drift-report.json
