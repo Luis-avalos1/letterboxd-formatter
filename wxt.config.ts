@@ -4,6 +4,9 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   srcDir: 'src',
   outDir: '.output',
+  // Stated explicitly: with a custom `srcDir`, WXT does not infer this, and a
+  // silently-uncopied public directory means an extension with no icons.
+  publicDir: 'src/public',
 
   manifest: ({ browser }) => ({
     name: 'Boxd Format',
@@ -24,8 +27,19 @@ export default defineConfig({
           browser_specific_settings: {
             gecko: {
               id: 'boxd-format@luisavalos.dev',
-              strict_min_version: '128.0',
+              // 140 rather than the older 128 ESR: AMO requires
+              // `data_collection_permissions` on new extensions, and that key
+              // only exists from Firefox 140. 140 is itself an ESR, so this
+              // costs no currently-supported release.
+              strict_min_version: '140.0',
+              // AMO requires every new extension to declare what it collects.
+              // `none` is the literal truth here: no analytics, no telemetry, no
+              // network requests at all in the default configuration.
+              data_collection_permissions: { required: ['none'] },
             },
+            // Android got `data_collection_permissions` two releases later than
+            // desktop, so the two minimums differ.
+            gecko_android: { strict_min_version: '142.0' },
           },
         }
       : {}),

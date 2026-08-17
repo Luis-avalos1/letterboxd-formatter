@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and attach artifacts without submitting to any store'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # A release must never ship something the test suite has not seen.
+      - name: Verify
+        run: pnpm check
+
+      - name: Package
+        run: pnpm zip:all
+
+      - name: Attach artifacts to the GitHub release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: .output/*.zip
+          generate_release_notes: true
+
+      # ---------------------------------------------------------------------
+      # Store submission
+      #
+      # `wxt submit` is used rather than a third-party publishing action on
+      # purpose. The Chrome Web Store retires its v1 API on 2026-10-15, and the
+      # popular actions (PlasmoHQ/bpp, mnao305/chrome-extension-upload) are still
+      # on v1.1 — they will simply stop working. WXT tracks the current API.
+      #
+      # Run `pnpm exec wxt submit init` once to generate the credentials, then
+      # add them as repository secrets. CHROME_PUBLISHER_ID is required by v2 and
+      # was not needed under v1; a v1-era credential set is incomplete.
+      # ---------------------------------------------------------------------
+      - name: Submit to the stores
+        if: startsWith(github.ref, 'refs/tags/') && inputs.dry_run != true
+        run: |
+          pnpm exec wxt submit \
+            --chrome-zip .output/*-chrome.zip \
+            --firefox-zip .output/*-firefox.zip \
+            --firefox-sources-zip .output/*-sources.zip
+        env:
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}

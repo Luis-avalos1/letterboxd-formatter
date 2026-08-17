@@ -18,6 +18,8 @@ import {
 } from '../core/markup/transform';
 import { formatBinding, isMacPlatform, matchesBinding, toAriaKeyshortcuts } from '../core/shortcuts';
 import type { Settings } from '../core/settings';
+import { describeAge, discardDraft, draftKey, loadDraft, saveDraft } from '../platform/drafts';
+import { convertPaste } from '../platform/paste';
 import { applyTransform, readState } from '../platform/textarea';
 import type { ResolvedSurface } from '../surfaces/registry';
 import { toolbarAnchor } from '../surfaces/registry';
@@ -26,6 +28,9 @@ import { adoptStyles } from './styles';
 
 /** Recomputing lint and the preview on every keystroke is wasted work. */
 const IDLE_MS = 120;
+
+/** Drafts are saved less often than the UI refreshes; storage writes are not free. */
+const DRAFT_SAVE_MS = 1500;
 
 const BAR_TAG = 'boxd-format-toolbar';
 const PANEL_TAG = 'boxd-format-panels';
@@ -69,6 +74,9 @@ export class Composer {
 
   private findings: readonly LintFinding[] = [];
   private idleTimer: ReturnType<typeof setTimeout> | null = null;
+  private draftTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly draftKey: string;
+  private restoreBar: HTMLElement | null = null;
   private disposed = false;
   private readonly cleanups: Array<() => void> = [];
 
@@ -101,10 +109,13 @@ export class Composer {
     this.announcer.setAttribute('role', 'status');
     this.announcer.setAttribute('aria-live', 'polite');
 
+    this.draftKey = draftKey(this.surface.descriptor.id, this.field);
+
     this.build();
     this.mount();
     this.wireField();
     this.refresh();
+    void this.offerDraft();
   }
 
   // -------------------------------------------------------------------------
@@ -278,6 +289,16 @@ export class Composer {
     // the preview, linter and counter showing an empty review every time someone
     // edits one they already wrote.
     this.listen(this.field, 'change', () => this.scheduleRefresh(0));
+    this.listen(this.field, 'paste', (event) => this.onPaste(event as ClipboardEvent));
+
+    if (this.has('draft') && this.settings.drafts.enabled) {
+      this.listen(this.field, 'input', () => this.scheduleDraftSave());
+      // Posting the review is the one moment we know the draft is spent.
+      const form = this.field.closest('form');
+      if (form !== null) {
+        this.listen(form, 'submit', () => void discardDraft(this.draftKey));
+      }
+    }
 
     // `selectionchange` on the element itself is not universally supported yet,
     // so we take the document-level event and filter.
@@ -469,6 +490,120 @@ export class Composer {
   }
 
   // -------------------------------------------------------------------------
+  // paste
+  // -------------------------------------------------------------------------
+
+  /**
+   * Converts pasted rich text or Markdown, and otherwise stays out of the way.
+   *
+   * Only calls `preventDefault` when it has something better to insert, so an
+   * ordinary paste keeps the browser's own behaviour — including its undo entry.
+   */
+  private onPaste(event: ClipboardEvent): void {
+    if (!this.settings.paste.convert || event.clipboardData === null) return;
+
+    let converted: string | null = null;
+    try {
+      converted = convertPaste(event.clipboardData);
+    } catch (error) {
+      console.error('[boxd-format] paste conversion failed; pasting as-is', error);
+      return;
+    }
+    if (converted === null) return;
+
+    event.preventDefault();
+    const state = readState(this.field);
+    const caret = state.selectionStart + converted.length;
+    applyTransform(this.field, {
+      edits: [{ start: state.selectionStart, end: state.selectionEnd, insert: converted }],
+      selectionStart: caret,
+      selectionEnd: caret,
+    });
+    this.announce('Pasted text converted to Letterboxd formatting');
+    this.scheduleRefresh(0);
+  }
+
+  // -------------------------------------------------------------------------
+  // drafts
+  // -------------------------------------------------------------------------
+
+  private scheduleDraftSave(): void {
+    if (this.draftTimer !== null) clearTimeout(this.draftTimer);
+    this.draftTimer = setTimeout(() => {
+      this.draftTimer = null;
+      void saveDraft(
+        this.draftKey,
+        this.field.value,
+        this.surface.descriptor.label,
+        this.settings.drafts.ttlDays,
+      );
+    }, DRAFT_SAVE_MS);
+  }
+
+  /**
+   * Offers to restore a saved draft — never restores one automatically.
+   *
+   * Only when the field is genuinely empty, so this can't clobber a review
+   * Letterboxd has already loaded for editing.
+   */
+  private async offerDraft(): Promise<void> {
+    if (!this.has('draft') || !this.settings.drafts.enabled) return;
+    if (this.field.value.trim() !== '') return;
+
+    const draft = await loadDraft(this.draftKey, this.settings.drafts.ttlDays);
+    if (draft === null || this.disposed) return;
+    if (this.field.value.trim() !== '') return; // something arrived while we waited
+
+    const bar = document.createElement('div');
+    bar.className = 'panel restore';
+    bar.hidden = false;
+
+    const row = document.createElement('div');
+    row.className = 'bar';
+
+    const message = document.createElement('span');
+    message.className = 'message';
+    message.textContent = `You have an unsaved draft from ${describeAge(draft.savedAt)}.`;
+
+    const restore = document.createElement('button');
+    restore.type = 'button';
+    restore.textContent = 'Restore';
+
+    const discard = document.createElement('button');
+    discard.type = 'button';
+    discard.textContent = 'Discard';
+
+    restore.addEventListener('click', () => {
+      applyTransform(this.field, {
+        edits: [{ start: 0, end: this.field.value.length, insert: draft.text }],
+        selectionStart: draft.text.length,
+        selectionEnd: draft.text.length,
+      });
+      this.dismissRestoreBar();
+      this.announce('Draft restored');
+      this.scheduleRefresh(0);
+    });
+
+    discard.addEventListener('click', () => {
+      void discardDraft(this.draftKey);
+      this.dismissRestoreBar();
+    });
+
+    const spacer = document.createElement('span');
+    spacer.className = 'spacer';
+
+    row.append(message, spacer, restore, discard);
+    bar.append(row);
+    this.panelRoot.prepend(bar);
+    this.restoreBar = bar;
+  }
+
+  private dismissRestoreBar(): void {
+    this.restoreBar?.remove();
+    this.restoreBar = null;
+  }
+
+  // -------------------------------------------------------------------------
   // refresh
   // -------------------------------------------------------------------------
 
@@ -608,6 +743,7 @@ export class Composer {
     if (this.disposed) return;
     this.disposed = true;
     if (this.idleTimer !== null) clearTimeout(this.idleTimer);
+    if (this.draftTimer !== null) clearTimeout(this.draftTimer);
     for (const cleanup of this.cleanups.splice(0)) cleanup();
     this.barHost.remove();
     this.panelHost.remove();

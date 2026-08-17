@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boxd Format — Settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Boxd Format</h1>
+        <p class="lede">
+          A formatting toolbar for Letterboxd. Nothing here is sent anywhere — the extension makes
+          no network requests unless you turn on film search below.
+        </p>
+      </header>
+
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">Features</h2>
+        <ul class="settings" id="feature-list"></ul>
+      </section>
+
+      <section aria-labelledby="tags-heading">
+        <h2 id="tags-heading">Markup style</h2>
+        <p class="note">
+          Letterboxd treats these as identical. This only changes what gets typed into your review.
+        </p>
+        <ul class="settings">
+          <li>
+            <label for="tag-bold">Bold tag</label>
+            <select id="tag-bold">
+              <option value="b">&lt;b&gt;</option>
+              <option value="strong">&lt;strong&gt;</option>
+            </select>
+          </li>
+          <li>
+            <label for="tag-italic">Italic tag</label>
+            <select id="tag-italic">
+              <option value="i">&lt;i&gt;</option>
+              <option value="em">&lt;em&gt;</option>
+            </select>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="shortcuts-heading">
+        <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+        <p class="note">
+          Click a shortcut and press the keys you want. Leave it blank to remove it.
+        </p>
+        <ul class="settings" id="shortcut-list"></ul>
+      </section>
+
+      <section aria-labelledby="diagnostics-heading">
+        <h2 id="diagnostics-heading">Diagnostics</h2>
+        <p class="note">
+          Which parts of Letterboxd this version knows how to attach to. If something stopped
+          working, this is the first place to look — and the report button below fills in a bug
+          report with exactly this information.
+        </p>
+        <div id="diagnostics" class="diagnostics">Loading…</div>
+        <div class="actions">
+          <button type="button" id="report">Report a broken surface</button>
+          <button type="button" id="export">Export settings</button>
+          <button type="button" id="reset" class="danger">Reset to defaults</button>
+        </div>
+      </section>
+
+      <footer>
+        <p id="version"></p>
+      </footer>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

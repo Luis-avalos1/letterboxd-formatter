@@ -25,8 +25,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "check": "pnpm compile && pnpm lint && pnpm test",
-    "postinstall": "wxt prepare"
+    "check": "pnpm compile && pnpm lint && pnpm test && pnpm build:all && pnpm size",
+    "postinstall": "wxt prepare",
+    "test:e2e": "playwright test",
+    "test:drift": "playwright test --config playwright.watch.config.ts",
+    "size": "node scripts/check-size.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",

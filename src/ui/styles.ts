@@ -143,6 +143,9 @@ button[aria-pressed='true'] {
 
 .lint { display: flex; flex-direction: column; gap: 8px; }
 
+.restore { border-color: var(--bf-accent); }
+.restore .message { color: var(--bf-content-strong); }
+
 .finding {
   display: flex;
   align-items: baseline;

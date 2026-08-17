@@ -1,0 +1,241 @@
+/* Styled to look at home next to Letterboxd without impersonating it. */
+
+:root {
+  --bg: #14181c;
+  --panel: #1c2228;
+  --surface: #2c3440;
+  --line: #35434f;
+  --text: #9ab;
+  --strong: #fff;
+  --muted: #678;
+  --accent: #00e054;
+  --danger: #ff5c5c;
+  --warning: #f5b83d;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f4f6f8;
+    --panel: #fff;
+    --surface: #eaeef2;
+    --line: #d3dae0;
+    --text: #46545f;
+    --strong: #14181c;
+    --muted: #78868f;
+    --accent: #01ab41;
+    color-scheme: light;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 20px 64px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: var(--strong);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+header {
+  padding-bottom: 4px;
+}
+
+ul.settings {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+ul.settings li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+}
+
+ul.settings li + li {
+  border-top: 1px solid var(--line);
+}
+
+ul.settings label {
+  flex: 1 1 auto;
+  color: var(--strong);
+}
+
+ul.settings .desc {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+select,
+button,
+.shortcut {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--strong);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.shortcut {
+  min-width: 132px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.shortcut[data-recording='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button:hover,
+select:hover {
+  border-color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+button.danger {
+  color: var(--danger);
+}
+
+.diagnostics {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.row .name {
+  flex: 0 0 150px;
+  color: var(--strong);
+}
+
+.row .selector {
+  flex: 1 1 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.badge {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge.verified {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.badge.unverified {
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+}
+
+footer {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--strong);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.toast[hidden] {
+  display: none;
+}
