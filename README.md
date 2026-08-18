@@ -121,6 +121,18 @@ pieces that together add up to what Chromium gets from one:
 Run the second after `pnpm build:firefox`; it reads the built artifact, not the
 source.
 
+### Checking every promoted browser
+
+`pnpm test:browsers` loads the built extension into each browser this README
+promises that is actually installed, and checks the toolbar is **visible** — not
+merely mounted — under Letterboxd's own
+`*:not(:defined) { visibility: hidden }` rule. Browsers that are not installed
+are reported as "not run" rather than skipped quietly.
+
+That distinction is the point. The toolbar once shipped broken in every browser
+while the whole suite stayed green: it mounted, sized and positioned correctly,
+and drew nothing, because the host page hid it. Presence is not proof.
+
 ### Layout
 
 | Path | Contains |

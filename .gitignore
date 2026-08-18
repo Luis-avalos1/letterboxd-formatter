@@ -33,3 +33,7 @@ web-ext.config.ts
 test-results
 playwright-report
 drift-report.json
+
+# scripts/verify-browsers.mjs output
+browser-matrix.json
+shot-*.png

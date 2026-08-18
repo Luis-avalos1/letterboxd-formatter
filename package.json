@@ -29,6 +29,7 @@
     "postinstall": "wxt prepare",
     "test:e2e": "playwright test",
     "test:firefox:addon": "node scripts/firefox-addon-smoke.mjs",
+    "test:browsers": "node scripts/verify-browsers.mjs",
     "test:drift": "playwright test --config playwright.watch.config.ts",
     "size": "node scripts/check-size.mjs"
   },
