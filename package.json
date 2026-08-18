@@ -1,5 +1,5 @@
 {
-  "name": "boxd-format",
+  "name": "letterboxd-formatter",
   "displayName": "Boxd Format",
   "description": "A fast, reliable formatting toolbar for Letterboxd reviews, lists, comments and bios.",
   "private": true,

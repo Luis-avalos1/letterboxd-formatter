@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately through GitHub's
-[security advisory form](https://github.com/Luis-avalos1/boxd-format/security/advisories/new)
+[security advisory form](https://github.com/Luis-avalos1/letterboxd-formatter/security/advisories/new)
 rather than as a public issue.
 
 Expect an initial response within a week.
