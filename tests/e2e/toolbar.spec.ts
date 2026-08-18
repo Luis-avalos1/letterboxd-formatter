@@ -82,6 +82,11 @@ test('it sits directly above the textarea', async ({ page }) => {
 });
 
 test('it offers exactly the four things Letterboxd supports', async ({ page }) => {
+  // `evaluateAll` does not wait for anything to exist — on an empty match it
+  // reports an empty list rather than retrying. Waiting for the toolbar first is
+  // what stops that reading as "the buttons are wrong" on a slow mount.
+  await expect(page.locator(TOOLBAR)).toHaveCount(1);
+
   const labels = await page.locator(`${TOOLBAR} button[data-command]`).evaluateAll((nodes) =>
     nodes.map((n) => n.getAttribute('data-command')),
   );
@@ -254,6 +259,10 @@ test.describe('accessibility', () => {
   });
 
   test('every button has an accessible name', async ({ page }) => {
+    // Without this the test passes vacuously whenever it outruns the mount:
+    // no buttons yet means no unnamed buttons.
+    await expect(page.locator(`${TOOLBAR} button`).first()).toBeVisible();
+
     const unnamed = await page.locator(`${TOOLBAR} button`).evaluateAll((nodes) =>
       nodes
         .filter((n) => (n.getAttribute('aria-label') ?? n.textContent ?? '').trim() === '')

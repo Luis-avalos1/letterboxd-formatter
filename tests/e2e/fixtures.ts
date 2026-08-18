@@ -22,6 +22,29 @@ export const REVIEW_MODAL_FIXTURE = readFileSync(
 );
 
 /**
+ * The same modal as captured from a member review page, `/<user>/film/<slug>/`.
+ *
+ * Kept as its own capture rather than reusing the film-page one so that these
+ * tests genuinely exercise that page type. The two are byte-identical today and
+ * tests/unit/fixtures.test.ts asserts it; the day they diverge, this is the
+ * fixture that starts telling the truth about review pages on its own.
+ */
+export const MEMBER_REVIEW_MODAL_FIXTURE = readFileSync(
+  resolve(ROOT, 'tests/fixtures/letterboxd/member-review-modal.html'),
+  'utf8',
+);
+
+/** A film page: `/film/<slug>/`. */
+export const FILM_URL = 'https://letterboxd.com/film/parasite-2019/';
+/** A member review page: `/<user>/film/<slug>/` — the page type from issue #1. */
+export const MEMBER_REVIEW_URL = 'https://letterboxd.com/superpulse/film/parasite-2019/';
+
+/** Member review paths carry a username segment ahead of `/film/`. */
+export function isMemberReviewPath(url: string): boolean {
+  return /^\/[^/]+\/film\//.test(new URL(url).pathname);
+}
+
+/**
  * Wraps the captured fragment in a page.
  *
  * Two details of the real markup matter here. Letterboxd's log modal is a
@@ -38,6 +61,14 @@ export function pageFor(fragment: string, open: boolean): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Letterboxd test page</title>
 <style>
+  /* Copied from Letterboxd's own stylesheet, and load-bearing.
+     It is the standard anti-flash guard for web components, and because this
+     extension mounts its toolbars on custom element tags it never registers, it
+     matched them and hid every toolbar on the real site. A fixture page without
+     it passes while production is broken, which is exactly what happened, so it
+     belongs here rather than in one dedicated test. */
+  *:not(:defined) { visibility: hidden; }
+
   body { background:#14181c; color:#9ab; font-family:system-ui, sans-serif; margin:0; padding:24px; }
   .modal { display:block !important; opacity:1 !important; }
   textarea { width:100%; min-height:140px; background:#2c3440; color:#fff;
@@ -71,12 +102,17 @@ export const test = base.extend<{ context: BrowserContext; page: Page }>({
     // Every letterboxd.com navigation is answered with our fixture. Adding
     // `?composer=closed` serves it with the modal still shut, so tests can prove
     // the extension does nothing until the composer is actually on screen.
+    //
+    // Which fixture depends on the path, so a test that navigates to a member
+    // review page is served the capture taken from a member review page.
     await context.route('https://letterboxd.com/**', async (route) => {
-      const open = !route.request().url().includes('composer=closed');
+      const url = route.request().url();
+      const open = !url.includes('composer=closed');
+      const fixture = isMemberReviewPath(url) ? MEMBER_REVIEW_MODAL_FIXTURE : REVIEW_MODAL_FIXTURE;
       await route.fulfill({
         status: 200,
         contentType: 'text/html; charset=utf-8',
-        body: pageFor(REVIEW_MODAL_FIXTURE, open),
+        body: pageFor(fixture, open),
       });
     });
 
@@ -86,7 +122,7 @@ export const test = base.extend<{ context: BrowserContext; page: Page }>({
 
   page: async ({ context }, use) => {
     const page = await context.newPage();
-    await page.goto('https://letterboxd.com/film/parasite-2019/');
+    await page.goto(FILM_URL);
     await use(page);
   },
 });

@@ -85,16 +85,12 @@ export class Composer {
     this.surface = options.surface;
     this.settings = options.settings;
 
-    // These are custom element names we never register, so the page's CSS has
-    // nothing to match and layout is entirely ours to declare.
-    this.barHost = document.createElement(BAR_TAG);
-    this.barHost.style.display = 'block';
+    this.barHost = hostElement(BAR_TAG);
     this.barHost.dataset.surface = this.surface.descriptor.id;
     this.root = this.barHost.attachShadow({ mode: 'open' });
     adoptStyles(this.root);
 
-    this.panelHost = document.createElement(PANEL_TAG);
-    this.panelHost.style.display = 'block';
+    this.panelHost = hostElement(PANEL_TAG);
     this.panelRoot = this.panelHost.attachShadow({ mode: 'open' });
     adoptStyles(this.panelRoot);
 
@@ -770,6 +766,35 @@ export class Composer {
 // ---------------------------------------------------------------------------
 // helpers
 // ---------------------------------------------------------------------------
+
+/**
+ * Creates a shadow-root host that the page cannot hide.
+ *
+ * These are custom element tag names, chosen so Letterboxd's broad selectors have
+ * nothing to match. What that reasoning missed is that an *unregistered* custom
+ * element is not invisible to page CSS — it is exactly what `:defined` selects
+ * against, and Letterboxd ships the usual anti-flash guard:
+ *
+ *     *:not(:defined) { visibility: hidden }
+ *
+ * We never call `customElements.define`, so every toolbar on the real site
+ * matched that rule and was hidden. `visibility` inherits, so the entire shadow
+ * tree went with it: a toolbar correctly built, correctly sized, correctly
+ * positioned, drawing nothing. No error, nothing in the console, and invisible to
+ * any test whose fixture page lacks Letterboxd's stylesheet — which is how this
+ * shipped.
+ *
+ * Both declarations are inline rather than in the shadow stylesheet on purpose. A
+ * `:host` rule lives in the inner tree and loses to the outer document's normal
+ * declarations, which is precisely the contest we need to win; an inline style
+ * beats any author rule that is not `!important`.
+ */
+function hostElement(tag: string): HTMLElement {
+  const host = document.createElement(tag);
+  host.style.display = 'block';
+  host.style.visibility = 'visible';
+  return host;
+}
 
 function separator(): HTMLElement {
   const el = document.createElement('span');

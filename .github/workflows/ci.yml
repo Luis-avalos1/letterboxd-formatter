@@ -36,12 +36,19 @@ jobs:
         run: pnpm build:all
 
       # Chrome removed --load-extension from branded builds, so the E2E suite
-      # needs the Chromium channel specifically.
-      - name: Install Chromium for Playwright
-        run: pnpm exec playwright install --with-deps chromium
+      # needs the Chromium channel specifically. Firefox is for the Gecko half of
+      # the suite, and doubles as the browser the add-on smoke test installs into
+      # — the runners have no system Firefox.
+      - name: Install browsers for Playwright
+        run: pnpm exec playwright install --with-deps chromium firefox
 
       - name: End-to-end tests
         run: pnpm test:e2e
+
+      # The one check that exercises the manifest itself: the built add-on,
+      # installed into a real Firefox the way `about:debugging` installs it.
+      - name: Firefox add-on smoke test
+        run: pnpm test:firefox:addon
 
       - name: Enforce the content-script size budget
         run: pnpm size

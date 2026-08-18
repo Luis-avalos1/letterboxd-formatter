@@ -37,6 +37,11 @@ export const TOOLBAR_CSS = `
   --bf-warning: #f5b83d;
 
   display: block;
+  /* Belt and braces against a host page hiding unregistered custom elements —
+     see hostElement() in ui/composer.ts. The inline style is what actually wins
+     that fight; this covers anything inside the shadow tree that inherited a
+     hidden value before the host was mounted. */
+  visibility: visible;
   margin: 0 0 6px;
   font-family: inherit;
   font-size: 13px;
@@ -211,8 +216,17 @@ export function toolbarStyleSheet(doc: Document = document): CSSStyleSheet | nul
 export function adoptStyles(root: ShadowRoot): void {
   const sheet = toolbarStyleSheet(root.ownerDocument);
   if (sheet !== null) {
-    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-    return;
+    try {
+      root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+      return;
+    } catch {
+      // Being able to *construct* a stylesheet does not guarantee being able to
+      // adopt one: an engine can ship the constructor without
+      // `ShadowRoot.adoptedStyleSheets`, and adoption across a document boundary
+      // is rejected outright in some. Falling through costs one `<style>`
+      // element; throwing here would take the whole toolbar down, since the
+      // caller treats a failed `Composer` as a composer it cannot attach to.
+    }
   }
   const style = root.ownerDocument.createElement('style');
   style.textContent = TOOLBAR_CSS;

@@ -86,7 +86,10 @@ Monday.
 
 It also does nothing until you need it. Letterboxd server-renders the log modal
 into *every* page on the site, so building a toolbar at load would mean work on
-every page view. Attachment waits for the composer to actually become visible.
+every page view. Attachment waits until the composer is actually _rendered_ — an
+unopened modal has no layout at all, so nothing gets built. Note "rendered", not
+"on screen": a composer below the fold still gets its toolbar, because waiting for
+someone to scroll to it means the toolbar is missing exactly when they go looking.
 
 ## Development
 
@@ -94,13 +97,29 @@ every page view. Attachment waits for the composer to actually become visible.
 pnpm dev            # Chromium, with hot reload
 pnpm dev:firefox
 pnpm test           # unit tests, including against captured Letterboxd markup
-pnpm test:e2e       # real Chromium, real keystrokes, real undo
+pnpm test:e2e       # real Chromium and real Gecko, real keystrokes, real undo
 pnpm check          # everything CI runs
 ```
 
 `pnpm test:drift` runs the watchdog against production Letterboxd. It is excluded
 from the normal suite, and treats a Cloudflare challenge as inconclusive rather
 than as a failure.
+
+### Testing on Firefox
+
+Playwright cannot install an extension into Firefox, so Firefox is covered in two
+pieces that together add up to what Chromium gets from one:
+
+- `tests/e2e/gecko.spec.ts` runs the built `firefox-mv3` content script in a real
+  Gecko page — attachment, shadow-root styling, editing. Everything except how
+  the script got there.
+- `pnpm test:firefox:addon` covers exactly that remainder: it installs the built
+  extension into a real Firefox as a temporary add-on, the way `about:debugging`
+  does, and checks that a styled toolbar appears. It uses the system Firefox if
+  there is one and Playwright's otherwise, so CI needs no system browser.
+
+Run the second after `pnpm build:firefox`; it reads the built artifact, not the
+source.
 
 ### Layout
 

@@ -74,6 +74,41 @@ test.describe('live Letterboxd still matches the surface registry', () => {
     });
   }
 
+  /**
+   * Member review pages (`/<user>/film/<slug>/`) are the page type from issue #1,
+   * and the one place the "one modal on every page" claim could quietly stop
+   * being true. The URL is resolved from the film page rather than hardcoded:
+   * any particular review can be deleted, and a 404 a year from now would read
+   * as breakage when it is nothing of the sort.
+   */
+  test('the review composer is reachable on a member review page', async ({ page }) => {
+    await page.goto(PAGES[0] as string, { waitUntil: 'domcontentloaded' });
+    await assertRealPage(await page.content(), PAGES[0] as string);
+
+    const href = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('a[href]')]
+          .map((a) => a.getAttribute('href'))
+          .find((h) => h !== null && /^\/[^/]+\/film\/[^/]+\/(\d+\/)?$/.test(h)) ?? null,
+    );
+    test.skip(href === null, 'no member review was linked from the film page — inconclusive');
+
+    const url = new URL(href as string, PAGES[0] as string).href;
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await assertRealPage(await page.content(), url);
+
+    const found = await page.evaluate(
+      () => document.querySelectorAll('textarea[name="review"]').length,
+    );
+    expect(
+      found,
+      `The log/review modal is missing from ${url}.\n` +
+        `Letterboxd server-renders it into every page type today, and both the\n` +
+        `attach engine and tests/fixtures/letterboxd/member-review-modal.html\n` +
+        `depend on that. If this has changed, review pages need their own handling.`,
+    ).toBeGreaterThan(0);
+  });
+
   test('the composer is still a plain textarea, not a rich-text editor', async ({ page }) => {
     // If Letterboxd ever ships a WYSIWYG editor, every assumption in this
     // codebase changes at once. Better to learn it from CI than from users.
