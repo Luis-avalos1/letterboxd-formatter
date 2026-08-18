@@ -1,0 +1,12 @@
+# Verbatim captures of real Letterboxd pages. Reformatting one would silently
+# turn evidence into an approximation — which is the exact failure mode the whole
+# fixture policy exists to prevent. `pnpm format` used to rewrite these.
+tests/fixtures/
+
+# Build output and generated files.
+.output/
+.wxt/
+test-results/
+playwright-report/
+drift-report.json
+pnpm-lock.yaml
