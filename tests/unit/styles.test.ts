@@ -1,7 +1,7 @@
 /**
  * The stylesheet fallback.
  *
- * Issue #1 named constructable stylesheets as a suspect for a Firefox-only
+ * Constructable stylesheets were a named suspect for a Firefox-only
  * failure, and noted that the `<style>` path beneath them had never run
  * anywhere. It had not — and it could not have: the fallback was only reachable
  * when *constructing* a sheet threw, so an engine that could construct one but

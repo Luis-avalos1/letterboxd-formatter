@@ -3,8 +3,8 @@
  *
  * The whole attach strategy rests on a single observation: Letterboxd
  * server-renders one global log/review modal into every page, hidden, and the
- * composer inside it is the same composer wherever you are. Issue #1 reported a
- * missing toolbar on a member review page (`/<user>/film/<slug>/`) — a page type
+ * composer inside it is the same composer wherever you are. A report of a
+ * missing toolbar on a member review page (`/<user>/film/<slug>/`) named a page type
  * nothing in this suite had ever looked at — so the claim was, at that point, an
  * assumption rather than a fact.
  *

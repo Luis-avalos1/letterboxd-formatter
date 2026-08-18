@@ -1,7 +1,7 @@
 /**
  * Gecko coverage.
  *
- * Issue #1 was reported on Firefox, and at the time every one of the 31 E2E
+ * The missing toolbar was reported on Firefox, and at the time every one of the 31 E2E
  * tests ran in Chromium. "Works on Firefox" was an assumption with nothing
  * behind it, so the report could not be confirmed or dismissed without a person
  * driving a browser by hand.
@@ -140,7 +140,7 @@ test('nothing is built until the composer is visible', async ({ open }) => {
 });
 
 /**
- * The suspect that issue #1 named: constructable stylesheets. `adoptedStyleSheets`
+ * An early suspect: constructable stylesheets. `adoptedStyleSheets`
  * has been supported since Firefox 101, but the `<style>` fallback beneath it had
  * never run anywhere, so either path failing would have looked the same — an
  * unstyled or invisible toolbar.

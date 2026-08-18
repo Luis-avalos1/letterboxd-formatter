@@ -1,7 +1,7 @@
 /**
  * The page types the extension claims to work on, and what "working" means.
  *
- * Issue #1 reported no toolbar on a member review page (`/<user>/film/<slug>/`)
+ * No toolbar was appearing on a member review page (`/<user>/film/<slug>/`)
  * in Firefox. Every test in this suite had until then run against a *film* page
  * (`/film/<slug>/`), so nothing here could have caught a review-page-specific
  * break — or ruled one out. This file closes that gap.
@@ -168,7 +168,7 @@ test.describe('rendered, not merely on screen', () => {
  * cache, and coming back restores that same document *without* re-running content
  * scripts — so the engine was already stopped and the toolbar never returned. No
  * error, no log, and only a reload fixed it. This is the shape of the bug that
- * closed issue #1.
+ * the toolbar went missing in the first place.
  *
  * Dispatching the event directly rather than driving real history is deliberate:
  * whether a browser actually uses its back/forward cache in automation is not

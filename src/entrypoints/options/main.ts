@@ -18,7 +18,7 @@ import {
 import { formatBinding, isMacPlatform } from '../../core/shortcuts';
 import { SURFACES } from '../../surfaces/registry';
 
-const REPO = 'https://github.com/Luis-avalos1/letterboxd-formatter';
+const REPO = 'https://github.com/Luis-avalos1/boxd-format';
 const isMac = isMacPlatform();
 
 let settings: Settings = DEFAULT_SETTINGS;

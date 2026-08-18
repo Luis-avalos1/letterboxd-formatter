@@ -13,7 +13,7 @@ export default defineConfig({
     short_name: 'Boxd Format',
     description:
       'Formatting toolbar, live preview and draft recovery for Letterboxd reviews, lists, comments and bios.',
-    homepage_url: 'https://github.com/Luis-avalos1/letterboxd-formatter',
+    homepage_url: 'https://github.com/Luis-avalos1/boxd-format',
 
     // Deliberately minimal. Anything more invites a store review question we
     // would have no good answer to.

@@ -75,7 +75,7 @@ test.describe('live Letterboxd still matches the surface registry', () => {
   }
 
   /**
-   * Member review pages (`/<user>/film/<slug>/`) are the page type from issue #1,
+   * Member review pages (`/<user>/film/<slug>/`) are the page type first reported broken,
    * and the one place the "one modal on every page" claim could quietly stop
    * being true. The URL is resolved from the film page rather than hardcoded:
    * any particular review can be deleted, and a 404 a year from now would read

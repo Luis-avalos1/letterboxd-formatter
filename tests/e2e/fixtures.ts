@@ -36,7 +36,7 @@ export const MEMBER_REVIEW_MODAL_FIXTURE = readFileSync(
 
 /** A film page: `/film/<slug>/`. */
 export const FILM_URL = 'https://letterboxd.com/film/parasite-2019/';
-/** A member review page: `/<user>/film/<slug>/` — the page type from issue #1. */
+/** A member review page: `/<user>/film/<slug>/` — the page type first reported broken. */
 export const MEMBER_REVIEW_URL = 'https://letterboxd.com/superpulse/film/parasite-2019/';
 
 /** Member review paths carry a username segment ahead of `/film/`. */

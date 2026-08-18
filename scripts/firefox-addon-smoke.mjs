@@ -3,7 +3,7 @@
  * Loads the real Firefox build as a real temporary add-on, in the real Firefox
  * on this machine, and checks that a toolbar appears.
  *
- * This exists because of issue #1: the toolbar was reported missing on Firefox,
+ * This exists because the toolbar was once reported missing on Firefox,
  * and nothing in CI could confirm or deny it. tests/e2e/gecko.spec.ts covers the
  * content script's behaviour in Gecko, but it injects the script into the page,
  * because Playwright cannot install an extension into Firefox. So the one thing

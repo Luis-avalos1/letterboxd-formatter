@@ -40,6 +40,6 @@ can also clear it at any time from the extension's settings page.
 ## Contact
 
 Questions or concerns: open an issue at
-<https://github.com/Luis-avalos1/letterboxd-formatter/issues>.
+<https://github.com/Luis-avalos1/boxd-format/issues>.
 
 *Last updated: 2026-08-16*
